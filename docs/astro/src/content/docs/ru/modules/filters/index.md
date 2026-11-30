@@ -22,66 +22,44 @@ CSS классы для применения фильтров к изображ�
 <img class="grayscale-0" src="photo.jpg" alt="Цветное">
 ```
 
-### Интерактивный эффект
-
-```html
-<!-- Ч/Б при наведении становится цветным -->
-<img 
-  class="grayscale hover:grayscale-0 cursor-pointer" 
-  src="photo.jpg" 
-  alt="Наведи для цвета"
->
-
-<!-- Цветной при наведении становится Ч/Б -->
-<img 
-  class="grayscale-0 hover:grayscale cursor-pointer" 
-  src="photo.jpg" 
-  alt="Наведи для ч/б"
->
-```
-
 ## Сброс фильтров
 
 ```html
 <!-- Без фильтра -->
 <div class="no-filter">Оригинальный вид</div>
 
-<!-- Сброс фильтра при наведении -->
-<div class="grayscale hover:no-filter">
-  При наведении сбрасывается фильтр
-</div>
 ```
 
 ## Примеры использования
 
-### Галерея с эффектом при наведении
+### Галерея в чёрно-белом стиле
 
 ```html
 <div class="grid grid-columns--4-32 gap-4">
   <div class="overflow-hidden rounded-lg">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-48" 
+      class="grayscale w-full h-48"
       src="photo1.jpg" 
       alt="Фото 1"
     >
   </div>
   <div class="overflow-hidden rounded-lg">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-48" 
+      class="grayscale w-full h-48"
       src="photo2.jpg" 
       alt="Фото 2"
     >
   </div>
   <div class="overflow-hidden rounded-lg">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-48" 
+      class="grayscale w-full h-48"
       src="photo3.jpg" 
       alt="Фото 3"
     >
   </div>
   <div class="overflow-hidden rounded-lg">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-48" 
+      class="grayscale w-full h-48"
       src="photo4.jpg" 
       alt="Фото 4"
     >
@@ -95,7 +73,7 @@ CSS классы для применения фильтров к изображ�
 <div class="border rounded-lg overflow-hidden">
   <div class="relative">
     <img 
-      class="grayscale-0 hover:grayscale w-full h-64" 
+      class="grayscale-0 w-full h-64"
       src="product.jpg" 
       alt="Товар"
     >
@@ -123,7 +101,7 @@ CSS классы для применения фильтров к изображ�
   <!-- Проект 1 -->
   <div class="relative overflow-hidden rounded-lg cursor-pointer">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-64" 
+      class="grayscale w-full h-64"
       src="project1.jpg" 
       alt="Проект 1"
     >
@@ -137,7 +115,7 @@ CSS классы для применения фильтров к изображ�
   <!-- Проект 2 -->
   <div class="relative overflow-hidden rounded-lg cursor-pointer">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-64" 
+      class="grayscale w-full h-64"
       src="project2.jpg" 
       alt="Проект 2"
     >
@@ -151,7 +129,7 @@ CSS классы для применения фильтров к изображ�
   <!-- Проект 3 -->
   <div class="relative overflow-hidden rounded-lg cursor-pointer">
     <img 
-      class="grayscale hover:grayscale-0 w-full h-64" 
+      class="grayscale w-full h-64"
       src="project3.jpg" 
       alt="Проект 3"
     >
@@ -255,8 +233,6 @@ CSS классы для применения фильтров к изображ�
 | `.grayscale` | `filter: grayscale(50%)` | 50% Ч/Б преобразование |
 | `.grayscale-0` | `filter: none` | Без фильтра |
 | `.no-filter` | `filter: none` | Сброс фильтров |
-| `.hover:grayscale` | При наведении | Ч/Б при наведении |
-| `.hover:grayscale-0` | При наведении | Цветное при наведении |
 
 ## Поддержка браузеров
 

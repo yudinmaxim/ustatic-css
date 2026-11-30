@@ -150,7 +150,7 @@ description: Скругления углов
 ```html
 <input 
   type="text" 
-  class="rounded border border-gray-300 px-4 py-2 w-full focus:border-primary-500"
+  class="rounded border border-primary-500 px-4 py-2 w-full"
   placeholder="Введите текст"
 >
 ```

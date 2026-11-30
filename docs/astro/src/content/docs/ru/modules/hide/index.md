@@ -91,7 +91,7 @@ description: Справочник по модулю hide
 ### Адаптивные карточки
 
 ```html
-<div class="grid grid-columns--1-32 md:grid-columns--2-32 lg:grid-columns--4-32 gap-4">
+<div class="grid grid-columns--4-32 gap-4">
   <!-- Карточки видны на всех экранах -->
   <div class="border rounded-lg p-4">
     <h3 class="font-bold">Карточка 1</h3>

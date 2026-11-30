@@ -7,8 +7,13 @@ export interface PluginOptions extends IStyleLoaderOptions {
   classes?: string[]
 }
 
+export interface VueApp {
+  use: (...args: unknown[]) => void
+  config: { globalProperties: Record<string, unknown> }
+}
+
 export const ustaticCss = {
-  install(_app: any, options?: PluginOptions) {
+  install(_app: VueApp, options?: PluginOptions) {
     if (typeof document === 'undefined') return
 
     const { autoLoad = true, ...loaderOptions } = options ?? {}

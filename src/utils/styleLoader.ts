@@ -48,7 +48,7 @@ export const getModulesFromClasses = (classes: string | string[]): string[] => {
     }
 
     const classFirstSegment = className.split(/[-:]/)[0]
-    for (const [mapKey, module] of Object.entries(classMap)) {
+    for (const [ mapKey, module ] of Object.entries(classMap)) {
       if (classFirstSegment === mapKey.split('-')[0]) {
         modules.add(module)
         break

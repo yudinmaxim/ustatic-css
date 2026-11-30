@@ -281,7 +281,7 @@ Setting equal width and height:
 ### Progress Bar
 
 ```html
-<div class="w-full h-4" style="background: var(--u-gray-200); border-radius: 9999px; overflow: hide">
+<div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
   <div class="h-full bg-primary-500 w-full"></div>
 </div>
 ```

@@ -198,8 +198,8 @@ description: Справочник по модулю effects
   Поворот + прозрачность
 </div>
 
-<!-- Поворот при наведении -->
-<button class="hover:rotate-180">
+<!-- Поворот -->
+<button class="rotate-180">
   <svg class="w-8 h-8">...</svg>
 </button>
 ```

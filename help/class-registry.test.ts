@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
@@ -9,12 +10,12 @@ interface ClassRegistry {
   patterns: Record<string, string>
 }
 
-function loadRegistry (): ClassRegistry {
+function loadRegistry(): ClassRegistry {
   const registryPath = resolve(__dirname, 'class-registry.json')
   return JSON.parse(readFileSync(registryPath, 'utf8')) as ClassRegistry
 }
 
-function allClasses (registry: ClassRegistry): string[] {
+function allClasses(registry: ClassRegistry): string[] {
   return Object.values(registry.modules).flat()
 }
 

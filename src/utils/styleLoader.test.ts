@@ -3,11 +3,11 @@ import { loadStyles, getStyleLinks, getModulesFromClasses, configureUstaticCss }
 
 describe('getModulesFromClasses', () => {
   it('returns modules for exact class matches', () => {
-    expect(getModulesFromClasses(['flex'])).toEqual(['flexbox'])
+    expect(getModulesFromClasses([ 'flex' ])).toEqual([ 'flexbox' ])
   })
 
   it('returns modules for prefix class matches', () => {
-    const result = getModulesFromClasses(['items-center'])
+    const result = getModulesFromClasses([ 'items-center' ])
     expect(result).toContain('flexbox')
   })
 })
@@ -24,7 +24,7 @@ describe('getStyleLinks', () => {
     const links = getStyleLinks({
       mode: 'ssr',
       basePath: '/ustatic-css',
-      modules: ['flexbox', 'spacing']
+      modules: [ 'flexbox', 'spacing' ]
     })
     expect(links).toHaveLength(3)
     expect(links[0].href).toBe('/ustatic-css/modules/flexbox.css')
@@ -36,8 +36,8 @@ describe('getStyleLinks', () => {
     const links = getStyleLinks({
       mode: 'ssr',
       basePath: '/ustatic-css',
-      classes: ['flex', 'p-4'],
-      modules: ['typography']
+      classes: [ 'flex', 'p-4' ],
+      modules: [ 'typography' ]
     })
     const hrefs = links.map(l => l.href)
     expect(hrefs).toContain('/ustatic-css/modules/flexbox.css')
@@ -66,7 +66,7 @@ describe('getStyleLinks', () => {
 describe('configureUstaticCss', () => {
   it('sets global basePath used by loadStyles', () => {
     configureUstaticCss({ basePath: '/global/path' })
-    loadStyles({ modules: ['flexbox'] })
+    loadStyles({ modules: [ 'flexbox' ] })
     const links = document.head.querySelectorAll('link[rel="stylesheet"]')
     const hrefs = Array.from(links).map(l => l.getAttribute('href'))
     expect(hrefs.some(h => h?.startsWith('/global/path/'))).toBe(true)
@@ -74,7 +74,7 @@ describe('configureUstaticCss', () => {
 
   it('options.basePath overrides global config', () => {
     configureUstaticCss({ basePath: '/global/path' })
-    loadStyles({ modules: ['flexbox'], basePath: '/local/path' })
+    loadStyles({ modules: [ 'flexbox' ], basePath: '/local/path' })
     const links = document.head.querySelectorAll('link[rel="stylesheet"]')
     const hrefs = Array.from(links).map(l => l.getAttribute('href'))
     expect(hrefs.some(h => h?.startsWith('/local/path/'))).toBe(true)
@@ -93,34 +93,34 @@ describe('loadStyles', () => {
   })
 
   it('does not throw with modules option', () => {
-    expect(() => loadStyles({ modules: ['flexbox'] })).not.toThrow()
+    expect(() => loadStyles({ modules: [ 'flexbox' ] })).not.toThrow()
   })
 
   it('does not throw with classes option', () => {
-    expect(() => loadStyles({ classes: ['flex', 'p-4'] })).not.toThrow()
+    expect(() => loadStyles({ classes: [ 'flex', 'p-4' ] })).not.toThrow()
   })
 
   it('adds link elements to head with basePath', () => {
-    loadStyles({ modules: ['flexbox'], basePath: testBasePath })
+    loadStyles({ modules: [ 'flexbox' ], basePath: testBasePath })
     const links = document.head.querySelectorAll('link[rel="stylesheet"]')
     expect(links.length).toBeGreaterThan(0)
   })
 
   it('deduplicates link elements on repeated calls', () => {
-    loadStyles({ modules: ['flexbox'], basePath: testBasePath })
+    loadStyles({ modules: [ 'flexbox' ], basePath: testBasePath })
     const countAfterFirst = document.head.querySelectorAll('link[rel="stylesheet"]').length
 
-    loadStyles({ modules: ['flexbox'], basePath: testBasePath })
+    loadStyles({ modules: [ 'flexbox' ], basePath: testBasePath })
     const countAfterSecond = document.head.querySelectorAll('link[rel="stylesheet"]').length
 
     expect(countAfterSecond).toBe(countAfterFirst)
   })
 
   it('adds new modules incrementally', () => {
-    loadStyles({ modules: ['flexbox'], basePath: testBasePath })
+    loadStyles({ modules: [ 'flexbox' ], basePath: testBasePath })
     const countAfterFirst = document.head.querySelectorAll('link[rel="stylesheet"]').length
 
-    loadStyles({ modules: ['spacing'], basePath: testBasePath })
+    loadStyles({ modules: [ 'spacing' ], basePath: testBasePath })
     const countAfterSecond = document.head.querySelectorAll('link[rel="stylesheet"]').length
 
     expect(countAfterSecond).toBe(countAfterFirst + 1)

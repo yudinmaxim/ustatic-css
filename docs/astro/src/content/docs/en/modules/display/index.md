@@ -40,11 +40,11 @@ Classes for managing the `display` property and `overflow`.
 
 | Class | CSS Property | Description |
 |-------|--------------|-------------|
-| `.overflow-hidden` | `overflow: hide` | Hide all overflow |
+| `.overflow-hidden` | `overflow: hidden` | Hide all overflow |
 | `.overflow-scroll` | `overflow: scroll` | Always show scroll |
 | `.overflow-auto` | `overflow: auto` | Auto when needed |
-| `.overflow-x-hide` | `overflow-x: hide` | Hide horizontal |
-| `.overflow-y-hide` | `overflow-y: hide` | Hide vertical |
+| `.overflow-x-hidden` | `overflow-x: hidden` | Hide horizontal |
+| `.overflow-y-hidden` | `overflow-y: hidden` | Hide vertical |
 | `.overflow-x-scroll` | `overflow-x: scroll` | Horizontal scroll |
 | `.overflow-y-scroll` | `overflow-y: scroll` | Vertical scroll |
 | `.overflow-x-auto` | `overflow-x: auto` | Auto horizontal |
@@ -197,11 +197,11 @@ Classes for managing the `display` property and `overflow`.
 
 | Class | CSS |
 |-------|-----|
-| `.overflow-hidden` | `overflow: hide` |
+| `.overflow-hidden` | `overflow: hidden` |
 | `.overflow-scroll` | `overflow: scroll` |
 | `.overflow-auto` | `overflow: auto` |
-| `.overflow-x-hide` | `overflow-x: hide` |
-| `.overflow-y-hide` | `overflow-y: hide` |
+| `.overflow-x-hidden` | `overflow-x: hidden` |
+| `.overflow-y-hidden` | `overflow-y: hidden` |
 | `.overflow-x-scroll` | `overflow-x: scroll` |
 | `.overflow-y-scroll` | `overflow-y: scroll` |
 | `.overflow-x-auto` | `overflow-x: auto` |

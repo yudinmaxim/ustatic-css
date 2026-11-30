@@ -132,12 +132,12 @@ description: Справочник по модулю outline
 
 ```html
 <!-- Кнопка без обводки, с кастомным фокусом -->
-<button class="outline-none focus:outline-2 focus:outline-primary focus:outline-offset-2 bg-primary-500 text-white px-4 py-2 rounded">
+<button class="outline-2 outline-primary outline-offset-2 bg-primary-500 text-white px-4 py-2 rounded">
   Кнопка
 </button>
 
 <!-- Кнопка с обводкой при фокусе -->
-<button class="outline-none focus:outline-2 focus:outline-primary focus:outline-offset-2 border border-primary-500 text-primary-500 bg-white px-4 py-2 rounded">
+<button class="outline-2 outline-primary outline-offset-2 border border-primary-500 text-primary-500 bg-white px-4 py-2 rounded">
   Контурная кнопка
 </button>
 ```
@@ -147,7 +147,7 @@ description: Справочник по модулю outline
 ```html
 <input 
   type="text" 
-  class="outline-none border border-gray-300 rounded px-4 py-2 w-full focus:outline-2 focus:outline-primary focus:outline-offset-2 focus:border-primary-500"
+  class="outline-2 outline-primary outline-offset-2 border border-primary-500 rounded px-4 py-2 w-full"
   placeholder="Введите текст"
 >
 ```
@@ -184,7 +184,7 @@ description: Справочник по модулю outline
     </label>
     <input 
       type="email" 
-      class="outline-none border border-gray-300 rounded px-4 py-2 w-full focus:outline-2 focus:outline-primary focus:outline-offset-2 focus:border-primary-500"
+      class="outline-2 outline-primary outline-offset-2 border border-primary-500 rounded px-4 py-2 w-full"
       placeholder="you@example.com"
     >
   </div>
@@ -195,14 +195,14 @@ description: Справочник по модулю outline
     </label>
     <input 
       type="password" 
-      class="outline-none border border-gray-300 rounded px-4 py-2 w-full focus:outline-2 focus:outline-primary focus:outline-offset-2 focus:border-primary-500"
+      class="outline-2 outline-primary outline-offset-2 border border-primary-500 rounded px-4 py-2 w-full"
       placeholder="••••••••"
     >
   </div>
   
   <button 
     type="submit" 
-    class="outline-none bg-primary-500 text-white px-4 py-2 rounded focus:outline-2 focus:outline-primary focus:outline-offset-2 hover:bg-primary-600"
+    class="outline-2 outline-primary outline-offset-2 bg-primary-500 text-white px-4 py-2 rounded hover:bg-primary-600"
   >
     Войти
   </button>

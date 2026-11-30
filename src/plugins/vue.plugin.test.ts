@@ -22,14 +22,14 @@ describe('ustaticCss.install', () => {
 
   it('passes modules option to loadStyles', () => {
     const app = createMockApp()
-    ustaticCss.install(app, { modules: ['flexbox', 'spacing'], basePath: 'http://localhost:3000/ustatic-css' })
+    ustaticCss.install(app, { modules: [ 'flexbox', 'spacing' ], basePath: 'http://localhost:3000/ustatic-css' })
     const links = document.head.querySelectorAll('link[rel="stylesheet"]')
     expect(links.length).toBe(3) // flexbox + spacing + vars
   })
 
   it('passes classes option to loadStyles', () => {
     const app = createMockApp()
-    ustaticCss.install(app, { classes: ['flex', 'p-4'], basePath: 'http://localhost:3000/ustatic-css' })
+    ustaticCss.install(app, { classes: [ 'flex', 'p-4' ], basePath: 'http://localhost:3000/ustatic-css' })
     const links = document.head.querySelectorAll('link[rel="stylesheet"]')
     expect(links.length).toBe(3) // flexbox + spacing + vars
   })

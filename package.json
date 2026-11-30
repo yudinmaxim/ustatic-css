@@ -79,6 +79,8 @@
     "build": "pnpm run tokens && vite build && node -e \"const f='dist/js/index.cjs.js';require('fs').renameSync(f,f.replace('.cjs.js','.cjs'));console.log('renamed CJS: .cjs.js → .cjs')\" && pnpm class-registry",
     "test": "vitest run",
     "test:watch": "vitest",
+    "lint": "eslint \"src/**/*.{ts,js}\" \"help/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
     "dev:vue": "cd examples/vue && pnpm dev"
   },
   "devDependencies": {

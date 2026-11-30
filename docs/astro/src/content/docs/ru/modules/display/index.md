@@ -42,11 +42,11 @@ description: Справочник по модулю display
 
 | Класс | CSS свойство | Описание |
 |-------|--------------|----------|
-| `.overflow-hidden` | `overflow: hide` | Скрыть всё переполнение |
+| `.overflow-hidden` | `overflow: hidden` | Скрыть всё переполнение |
 | `.overflow-scroll` | `overflow: scroll` | Всегда показывать скролл |
 | `.overflow-auto` | `overflow: auto` | Автоматически при необходимости |
-| `.overflow-x-hide` | `overflow-x: hide` | Скрыть горизонтальное |
-| `.overflow-y-hide` | `overflow-y: hide` | Скрыть вертикальное |
+| `.overflow-x-hidden` | `overflow-x: hidden` | Скрыть горизонтальное |
+| `.overflow-y-hidden` | `overflow-y: hidden` | Скрыть вертикальное |
 | `.overflow-x-scroll` | `overflow-x: scroll` | Горизонтальный скролл |
 | `.overflow-y-scroll` | `overflow-y: scroll` | Вертикальный скролл |
 | `.overflow-x-auto` | `overflow-x: auto` | Авто горизонтальный |
@@ -199,11 +199,11 @@ description: Справочник по модулю display
 
 | Класс | CSS |
 |-------|-----|
-| `.overflow-hidden` | `overflow: hide` |
+| `.overflow-hidden` | `overflow: hidden` |
 | `.overflow-scroll` | `overflow: scroll` |
 | `.overflow-auto` | `overflow: auto` |
-| `.overflow-x-hide` | `overflow-x: hide` |
-| `.overflow-y-hide` | `overflow-y: hide` |
+| `.overflow-x-hidden` | `overflow-x: hidden` |
+| `.overflow-y-hidden` | `overflow-y: hidden` |
 | `.overflow-x-scroll` | `overflow-x: scroll` |
 | `.overflow-y-scroll` | `overflow-y: scroll` |
 | `.overflow-x-auto` | `overflow-x: auto` |

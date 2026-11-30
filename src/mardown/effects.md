@@ -57,7 +57,7 @@ CSS классы для визуальных эффектов — прозрач
 
 ```html
 <!-- Полупрозрачная кнопка -->
-<button class="opacity-50 cursor-not-allowed">
+<button class="opacity-50 cursor-disabled">
   Отключено
 </button>
 

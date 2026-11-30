@@ -183,7 +183,7 @@ Module providing classes for managing element borders: thickness, color, style, 
 ```html
 <input
   type="text"
-  class="border border-gray-300 rounded px-4 py-2 focus:border-primary-500 focus:ring-2 focus:ring-primary-200"
+  class="border border-primary-500 rounded px-4 py-2"
   placeholder="Enter text"
 />
 ```

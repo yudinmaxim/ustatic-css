@@ -59,6 +59,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Type check
+        run: pnpm run typecheck
+
       - name: Build uStatic CSS
         run: pnpm run build
 

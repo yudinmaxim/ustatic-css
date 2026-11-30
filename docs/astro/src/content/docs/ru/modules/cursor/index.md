@@ -36,7 +36,7 @@ description: Справочник по модулю cursor
 </a>
 
 <!-- Карточка с действием -->
-<div class="border rounded-lg p-4 cursor-pointer hover:">
+<div class="border rounded-lg p-4 cursor-pointer hover:lift">
   <h3 class="font-bold">Карточка</h3>
   <p class="text-gray-600">Кликни для действий</p>
 </div>
@@ -101,7 +101,7 @@ description: Справочник по модулю cursor
 ### Drag-and-drop зона
 
 ```html
-<div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-move hover:border-primary-500">
+<div class="border-2 border-dashed border-primary-500 rounded-lg p-8 text-center cursor-move">
   <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
           d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -183,7 +183,7 @@ description: Справочник по модулю cursor
 </div>
 
 <!-- Элемент с hover эффектами -->
-<button class="cursor-pointer hover:lift hover:">
+<button class="cursor-pointer hover:lift">
   Кнопка с эффектами
 </button>
 ```

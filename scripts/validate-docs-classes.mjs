@@ -12,6 +12,7 @@ const registry = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../help/class-registry.json'), 'utf8'),
 )
 const allClasses = new Set(Object.values(registry.modules).flat())
+const registeredPatterns = Object.keys(registry.patterns)
 
 const TW_ONLY = new Set([
   'max-w-sm', 'max-w-xs', 'max-w-md', 'max-w-lg', 'max-w-xl', 'max-w-2xl',
@@ -23,8 +24,16 @@ const TW_ONLY = new Set([
 const VUE_TRANSITION = /^(fade|slide-up|scale)-(enter|leave)-(active|from|to)$/
 
 function isAllowedClass (cls) {
-  if (VUE_TRANSITION.test(cls)) return true
-  return false
+  return VUE_TRANSITION.test(cls)
+}
+
+function matchesRegisteredPattern (cls) {
+  return registeredPatterns.some(pattern => {
+    const expression = pattern
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\\\{[^}]+\\\}/g, '.+')
+    return new RegExp(`^${expression}$`).test(cls)
+  })
 }
 
 function walk (dir, files = []) {
@@ -49,11 +58,8 @@ for (const file of walk(docsRoot)) {
         issues.push({ file, cls, reason: 'tailwind-only' })
       } else if (isAllowedClass(cls)) {
         continue
-      } else if (!allClasses.has(cls) && !cls.includes(':') && !cls.includes('--')) {
-        // пропускаем составные паттерны hover: и --
-        if (!/^hover:/.test(cls) && !/^active:/.test(cls) && !/^animation:/.test(cls)) {
-          issues.push({ file, cls, reason: 'not-in-registry' })
-        }
+      } else if (!allClasses.has(cls) && !matchesRegisteredPattern(cls)) {
+        issues.push({ file, cls, reason: 'not-in-registry' })
       }
     }
   }
