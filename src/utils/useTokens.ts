@@ -1,12 +1,13 @@
 
 import { prefix } from '../../package.json'
+import type { TokenName } from './tokens'
 
 /**
  * Преобразует имя токена в CSS-переменную с префиксом
  * @param token - Имя токена в формате: "foo.bar.field"
  * @returns CSS-переменная с префиксом
  */
-const _getTokenName = (token: string): string => {
+const _getTokenName = (token: TokenName | (string & {})): string => {
   const variableName = token.replaceAll('.', '-').replaceAll('/', '-')
   if (prefix) {
     return `--${prefix}-${variableName}`
@@ -22,7 +23,7 @@ const _getTokenName = (token: string): string => {
  * @param token - Имя токена в формате: "foo.bar.field"
  * @returns CSS-переменная в формате var(--token)
  */
-const getCssTokenVar = (token: string): string => {
+const getCssTokenVar = (token: TokenName | (string & {})): string => {
   const tokenName = _getTokenName(token)
   return `var(${tokenName})`
 }
@@ -56,7 +57,7 @@ const getValueFromForToken = (value: string): string => {
  * @param token - Имя токена в формате: "foo.bar.field"
  * @returns Значение токена
  */
-const getCssToken = (token: string): string => {
+const getCssToken = (token: TokenName | (string & {})): string => {
   const tokenName = _getTokenName(token)
   return getComputedStyle(document.documentElement).getPropertyValue(`${tokenName}`)
 }
@@ -68,7 +69,7 @@ const getCssToken = (token: string): string => {
  * @param value - Значение токена
  * @returns CSS-переменная в формате --token: value
  */
-const setCssTokenVar = (token: string, value: string): string => {
+const setCssTokenVar = (token: TokenName | (string & {}), value: string): string => {
   const _value = getValueFromForToken(value)
   const tokenName = _getTokenName(token)
   return `${tokenName}: ${_value}`
@@ -175,7 +176,7 @@ export const useTokens = () => {
    * @param token - Имя токена
    * @returns Значение токена
    */
-  const getCssTokenViaClass = (className: string, token: string): string => {
+  const getCssTokenViaClass = (className: string, token: TokenName | (string & {})): string => {
     const tokenName = _getTokenName(token)
 
     // Найти или создать тег <style> с нужным id
@@ -235,7 +236,7 @@ export const useTokens = () => {
    * @param token - Имя токена в формате: "foo.bar.field"
    * @param value - Значение токена
    */
-  const setCssToken = (token: string, value: string): void => {
+  const setCssToken = (token: TokenName | (string & {}), value: string): void => {
     const _value = getValueFromForToken(value)
     const tokenName = _getTokenName(token)
     generalTokens.add(token)
@@ -246,7 +247,7 @@ export const useTokens = () => {
    * Удаляет CSS-токен из глобальной области
    * @param token - Имя токена в формате: "foo.bar.field"
    */
-  const removeCssToken = (token: string): void => {
+  const removeCssToken = (token: TokenName | (string & {})): void => {
     const tokenName = _getTokenName(token)
     generalTokens.delete(token)
     document.documentElement.style.removeProperty(`${tokenName}`)

@@ -71,8 +71,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "tokens": "style-dictionary build --config ./sd.config.cjs",
+    "tokens": "style-dictionary build --config ./sd.config.js",
     "class-registry": "node scripts/generate-class-registry.mjs",
+    "token-types": "node scripts/generate-token-types.mjs",
     "docs:fix-classes": "node scripts/fix-docs-classes.mjs",
     "docs:validate-classes": "node scripts/validate-docs-classes.mjs",
     "verify:npm": "node scripts/verify-npm-package.mjs",
@@ -100,14 +101,15 @@
     "js-yaml": "~4.1.0",
     "node-fetch": "~3.3.2",
     "sass": "1.72.0",
-    "style-dictionary": "3.9.2",
+    "style-dictionary": "4.4.0",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "6.0.3",
+    "vite": "7.3.8",
     "vite-plugin-dts": "3.8.1",
     "vite-plugin-eslint": "~1.8.1",
     "vite-plugin-externals": "^0.6.2",
     "vite-tsconfig-paths": "4.3.1",
-    "vitest": "^2.1.9",
+    "vitest": "^4.1.12",
     "vue-eslint-parser": "~9.4.3"
   }
 }

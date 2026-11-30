@@ -34,6 +34,28 @@ In micro-frontends, typical utility frameworks (Tailwind, UnoCSS) create challen
 - 🌐 Responsive design with breakpoints `xs`, `md`, `def`, `lg`
 - 🔌 Module exports as ESM and CJS
 
+## 🎨 Customization
+
+ustatic-css is built on design tokens (CSS custom properties). To override tokens
+locally, wrap your content in a unique class and redefine the tokens inside:
+
+```css
+.my-wrapper {
+  --u-color-primary: #e11d48;
+  --u-size-4: 1.25rem;
+}
+```
+
+All utility classes inside `.my-wrapper` will automatically use the new values.
+This keeps the global utility set intact while allowing per-module theming.
+
+## 🧩 Micro-frontend strategy
+
+- **Single source of truth**: one version of `ustatic-css` shared across all micro-frontends (singleton in Module Federation).
+- **No scoped styles**: utility classes are global; theming is done via token overrides in wrappers.
+- **Modular loading**: load only required CSS modules via `loadStyles({ modules: [...] })` or the Vue plugin.
+- **No style duplication**: no per-component CSS Modules, no per-micro-frontend Tailwind builds.
+
 ## 🌐 Documentation
 
 Full documentation is available at [https://yudinmaxim.github.io/ustatic-css/ru/](https://yudinmaxim.github.io/ustatic-css/ru/)

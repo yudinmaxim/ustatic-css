@@ -7,7 +7,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #d1d5db;
+  background: token("base.color.gray.300");
   border-radius: 40px;
 }
 
@@ -17,5 +17,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: token("base.color.gray.500");
 }
