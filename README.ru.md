@@ -34,6 +34,37 @@
 - 🌐 Адаптивный дизайн с брейкпоинтами `xs`, `md`, `def`, `lg`
 - 🔌 Экспорт модулей как ESM и CJS
 
+## 🎨 Кастомизация
+
+ustatic-css построен на дизайн-токенах (CSS-переменные `--u-*`). Чтобы локально переопределить токены, оберните контент в уникальный класс и переопределите переменные внутри:
+
+```css
+.theme-accent {
+  --u-base-color-primary-def-rgb: 225, 29, 72;
+}
+```
+
+```html
+<div class="theme-accent">
+  <button class="bg-primary text-white px-4 py-2 rounded">Кнопка</button>
+</div>
+```
+
+Все утилитарные классы внутри обёртки автоматически подхватят новые значения —
+без scoped-стилей и `!important`. Важно: цветовые утилиты используют
+**RGB-триплеты** (`--u-base-color-*-rgb`), а не hex. Отступы — `--u-base-position-*`,
+размеры — `--u-base-size-*`, `gap-*` — `--u-base-step-*`.
+Полная карта неймспейсов: [гайд по тематизации](https://yudinmaxim.github.io/ustatic-css/ru/guides/theming).
+
+## 🧩 Стратегия для микрофронтендов
+
+- **Единый источник истины**: одна версия `ustatic-css` на все МФ (`singleton: true` в Module Federation).
+- **Без scoped-стилей**: утилиты глобальны, темизация — через переопределение токенов в обёртках.
+- **Хост раздаёт стили**: remote-модули не поставляют CSS — хост грузит `vars.css` + модули через `loadStyles({ modules: [...] })`.
+- **Без дублирования стилей**: никаких CSS Modules и сборок Tailwind в каждом МФ.
+
+Полная настройка (конфиг Module Federation, типичные ошибки): [гайд по микрофронтендам](https://yudinmaxim.github.io/ustatic-css/ru/guides/micro-frontends).
+
 ## 🌐 Документация
 
 Полная документация доступна на сайте [https://yudinmaxim.github.io/ustatic-css/ru/](https://yudinmaxim.github.io/ustatic-css/ru/)
@@ -41,6 +72,8 @@
 - [📘 `useCssProperties` — Управление CSS-свойствами](https://yudinmaxim.github.io/ustatic-css/ru/api/use-css-properties)
 - [📘 `useTokens` — Работа с токенами CSS](https://yudinmaxim.github.io/ustatic-css/ru/api/use-tokens)
 - [📘 Утилитарные классы (подробно)](https://yudinmaxim.github.io/ustatic-css/ru/guides/css-classes)
+- [🎨 Темизация и переопределение токенов](https://yudinmaxim.github.io/ustatic-css/ru/guides/theming)
+- [🧩 Микрофронтенды](https://yudinmaxim.github.io/ustatic-css/ru/guides/micro-frontends)
 - [📗 Словарь всех классов](https://yudinmaxim.github.io/ustatic-css/ru/reference/classes) — полный список с примерами использования
 
 ## 🚀 Быстрый старт
@@ -108,7 +141,7 @@ import 'ustatic-css/flexbox';
 - `.text-gray-600`, `.text-primary-400`
 - `.border-purple-500`, `.border-orange-200`
 
-Полный список из 350+ классов см. в [Словаре утилитарных классов](https://yudinmaxim.github.io/ustatic-css/ru/reference/classes).
+Полный список из 7000+ классов см. в [Словаре утилитарных классов](https://yudinmaxim.github.io/ustatic-css/ru/reference/classes).
 
 #### Активация стилей в рантайме
 
@@ -202,7 +235,7 @@ const links = getStyleLinks({ mode: 'ssr', basePath: '/ustatic-css' });
 - **Универсальный загрузчик** — метод `loadStyles` для любых сред (Vanilla/React/Svelte/Nuxt/SSR)
 - **Автоподбор модулей** — загрузчик автоматически определит нужные модули по списку классов
 - **Токены дизайн-системы** — все стили основаны на единой системе токенов
-- **350+ утилитарных классов** — 19 модулей для типографики, отступов, позиционирования, цветов и эффектов
+- **7000+ утилитарных классов** — 19 модулей для типографики, отступов, позиционирования, цветов и эффектов
 - **Цвета с яркостью** — поддержка оттенков вида `{color}-{brightness}` (red-500, blue-300, green-700)
 - **Динамические хуки** — `useCssProperties` и `useTokens` для управления стилями в JavaScript
 - **Адаптивность** — поддержка брейкпоинтов `xs`, `md`, `def`, `lg`

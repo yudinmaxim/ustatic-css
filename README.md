@@ -36,25 +36,36 @@ In micro-frontends, typical utility frameworks (Tailwind, UnoCSS) create challen
 
 ## 🎨 Customization
 
-ustatic-css is built on design tokens (CSS custom properties). To override tokens
-locally, wrap your content in a unique class and redefine the tokens inside:
+ustatic-css is built on design tokens (CSS custom properties `--u-*`). To override tokens
+locally, wrap your content in a unique class and redefine the variables inside:
 
 ```css
-.my-wrapper {
-  --u-color-primary: #e11d48;
-  --u-size-4: 1.25rem;
+.theme-accent {
+  --u-base-color-primary-def-rgb: 225, 29, 72;
 }
 ```
 
-All utility classes inside `.my-wrapper` will automatically use the new values.
-This keeps the global utility set intact while allowing per-module theming.
+```html
+<div class="theme-accent">
+  <button class="bg-primary text-white px-4 py-2 rounded">Button</button>
+</div>
+```
+
+All utility classes inside the wrapper automatically pick up the new values —
+no scoped styles, no `!important`. Note that color utilities consume **RGB
+triplets** (`--u-base-color-*-rgb`), not hex values. Spacing uses
+`--u-base-position-*`, sizing `--u-base-size-*`, `gap-*` uses `--u-base-step-*`.
+See the [Theming guide](https://yudinmaxim.github.io/ustatic-css/en/guides/theming)
+for the full token namespace map.
 
 ## 🧩 Micro-frontend strategy
 
-- **Single source of truth**: one version of `ustatic-css` shared across all micro-frontends (singleton in Module Federation).
+- **Single source of truth**: one version of `ustatic-css` shared across all micro-frontends (`singleton: true` in Module Federation).
 - **No scoped styles**: utility classes are global; theming is done via token overrides in wrappers.
-- **Modular loading**: load only required CSS modules via `loadStyles({ modules: [...] })` or the Vue plugin.
+- **Host serves the styles**: remotes don't ship CSS — the host loads `vars.css` + modules via `loadStyles({ modules: [...] })`.
 - **No style duplication**: no per-component CSS Modules, no per-micro-frontend Tailwind builds.
+
+Full setup (Module Federation config, common mistakes): [Micro-frontends guide](https://yudinmaxim.github.io/ustatic-css/en/guides/micro-frontends).
 
 ## 🌐 Documentation
 
@@ -63,6 +74,8 @@ Full documentation is available at [https://yudinmaxim.github.io/ustatic-css/ru/
 - [📘 `useCssProperties` — CSS Properties Management](https://yudinmaxim.github.io/ustatic-css/en/api/use-css-properties)
 - [📘 `useTokens` — CSS Tokens Usage](https://yudinmaxim.github.io/ustatic-css/en/api/use-tokens)
 - [📘 Utility Classes (detailed)](https://yudinmaxim.github.io/ustatic-css/en/guides/css-classes)
+- [🎨 Theming & token overrides](https://yudinmaxim.github.io/ustatic-css/en/guides/theming)
+- [🧩 Micro-frontends strategy](https://yudinmaxim.github.io/ustatic-css/en/guides/micro-frontends)
 - [📗 Dictionary of All Classes](https://yudinmaxim.github.io/ustatic-css/en/reference/classes)
 
 ## 🚀 Quick Start
@@ -130,7 +143,7 @@ Use classes in markup:
 - `.text-gray-600`, `.text-primary-400`
 - `.border-purple-500`, `.border-orange-200`
 
-For the complete list of 350+ classes, see [Utility Classes Dictionary](https://yudinmaxim.github.io/ustatic-css/en/reference/classes).
+For the complete list of 7000+ classes, see [Utility Classes Dictionary](https://yudinmaxim.github.io/ustatic-css/en/reference/classes).
 
 #### Runtime Style Activation
 
@@ -224,7 +237,7 @@ const links = getStyleLinks({ mode: 'ssr', basePath: '/ustatic-css' });
 - **Universal Loader** — `loadStyles` method for any environment (Vanilla/React/Svelte/Nuxt/SSR)
 - **Auto-detection** — loader automatically determines required modules from class list
 - **Design System Tokens** — all styles based on a unified token system
-- **350+ Utility Classes** — 19 modules for typography, spacing, positioning, colors, and effects
+- **7000+ Utility Classes** — 19 modules for typography, spacing, positioning, colors, and effects
 - **Colors with Brightness** — support for shades like `{color}-{brightness}` (red-500, blue-300, green-700)
 - **Dynamic Hooks** — `useCssProperties` and `useTokens` for style management in JavaScript
 - **Responsiveness** — breakpoint support for `xs`, `md`, `def`, `lg`
