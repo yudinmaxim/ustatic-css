@@ -39,19 +39,19 @@
 
 ## CSS свойства
 
-```scss
+```css
 .divider-x {
   width: 100%;
-  height: 1px;
-  background-color: #000;
-  margin: 20px 0;
+  height: var(--u-base-border-width-1);
+  background-color: var(--u-base-color-black);
+  margin: var(--u-base-size-5) 0;
 }
 
 .divider-y {
-  width: 1px;
+  width: var(--u-base-border-width-1);
   height: 100%;
-  background-color: #000;
-  margin: 0 20px;
+  background-color: var(--u-base-color-black);
+  margin: var(--u-base-size-5) 0;
 }
 ```
 
