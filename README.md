@@ -181,7 +181,7 @@ Plugin/loader options:
 | `modules` | `string[]` | List of modules to include |
 | `classes` | `string[]` | List of classes for auto-detection |
 
-**Available modules:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `effects`, `filters`, `flexbox`, `grid`, `hidden`, `interactivity`, `outline`, `position`, `scroll`, `sizing`, `spacing`, `typography`
+**Available modules:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `divider`, `effects`, `filters`, `flexbox`, `grid`, `grid-columns`, `hide`, `interactivity`, `outline`, `position`, `rounded`, `scroll`, `sizing`, `spacing`, `typography`
 
 If no options are provided — base styles (`ustatic.css`) and variables (`vars.css`) are loaded.
 
@@ -237,7 +237,7 @@ const links = getStyleLinks({ mode: 'ssr', basePath: '/ustatic-css' });
 - **Universal Loader** — `loadStyles` method for any environment (Vanilla/React/Svelte/Nuxt/SSR)
 - **Auto-detection** — loader automatically determines required modules from class list
 - **Design System Tokens** — all styles based on a unified token system
-- **7000+ Utility Classes** — 19 modules for typography, spacing, positioning, colors, and effects
+- **7000+ Utility Classes** — 22 modules for typography, spacing, positioning, colors, and effects
 - **Colors with Brightness** — support for shades like `{color}-{brightness}` (red-500, blue-300, green-700)
 - **Dynamic Hooks** — `useCssProperties` and `useTokens` for style management in JavaScript
 - **Responsiveness** — breakpoint support for `xs`, `md`, `def`, `lg`

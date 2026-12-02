@@ -33,6 +33,21 @@ function stripVariants(className: string): string {
   return className.replace(/^(?:[\w-]+:)+/, '')
 }
 
+const sortedMapKeys = Object.keys(classMap).sort((a, b) => b.length - a.length)
+
+function findModuleByPrefix(className: string): string | undefined {
+  for (const key of sortedMapKeys) {
+    if (
+      className.length > key.length &&
+      className.startsWith(key) &&
+      (className[key.length] === '-' || className[key.length] === ':')
+    ) {
+      return classMap[key]
+    }
+  }
+  return undefined
+}
+
 export const getModulesFromClasses = (classes: string | string[]): string[] => {
   if (!classes || (Array.isArray(classes) && classes.length === 0)) return []
 
@@ -44,6 +59,12 @@ export const getModulesFromClasses = (classes: string | string[]): string[] => {
 
     if (classMap[className]) {
       modules.add(classMap[className])
+      return
+    }
+
+    const byPrefix = findModuleByPrefix(className)
+    if (byPrefix) {
+      modules.add(byPrefix)
       return
     }
 

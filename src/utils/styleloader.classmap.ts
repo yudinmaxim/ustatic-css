@@ -33,8 +33,8 @@ export const classMap: Record<string, string> = {
 
   // border
   'border': 'border',
-  'rounded': 'border',
-  'divider': 'border',
+  'rounded': 'rounded',
+  'divider': 'divider',
 
   // typography
   'text': 'typography',
@@ -92,6 +92,7 @@ export const classMap: Record<string, string> = {
 
   // grid
   'grid': 'grid',
+  'grid-columns': 'grid-columns',
   'col': 'grid',
   'row': 'grid',
 
@@ -107,6 +108,6 @@ export const classMap: Record<string, string> = {
   'sepia': 'filters',
 
   // hide
-  'hidden': 'hidden',
-  'show': 'hidden',
+  'hidden': 'hide',
+  'show': 'hide',
 }

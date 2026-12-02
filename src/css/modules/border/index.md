@@ -99,7 +99,7 @@ CSS классы для управления границами (border) эле�
 
 ## Скругление углов
 
-См. отдельную документацию: [rounded](./rounded.md)
+См. отдельную документацию: [rounded](../rounded/index.md), [divider](../divider/index.md)
 
 ## Примеры
 

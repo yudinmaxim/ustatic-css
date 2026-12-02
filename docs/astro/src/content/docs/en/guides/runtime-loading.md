@@ -35,7 +35,7 @@ app.mount('#app');
 | `modules` | `string[]` | List of modules to connect |
 | `classes` | `string[]` | List of classes for auto-detection of modules |
 
-**Available modules:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `effects`, `filters`, `flexbox`, `grid`, `hidden`, `interactivity`, `outline`, `position`, `scroll`, `sizing`, `spacing`, `typography`
+**Available modules:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `divider`, `effects`, `filters`, `flexbox`, `grid`, `grid-columns`, `hide`, `interactivity`, `outline`, `position`, `rounded`, `scroll`, `sizing`, `spacing`, `typography`
 
 If no options are provided — base styles (`ustatic.css`) and variables (`vars.css`) are connected.
 

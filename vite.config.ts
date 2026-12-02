@@ -36,6 +36,7 @@ const entries = {
   filters: resolve(dirname, './src/css/modules/filters/index.scss'),
   flexbox: resolve(dirname, './src/css/modules/flexbox/index.scss'),
   grid: resolve(dirname, './src/css/modules/grid/index.scss'),
+  'grid-columns': resolve(dirname, './src/css/modules/grid-columns/index.scss'),
   hide: resolve(dirname, './src/css/modules/hide/index.scss'),
   interactivity: resolve(dirname, './src/css/modules/interactivity/index.scss'),
   outline: resolve(dirname, './src/css/modules/outline/index.scss'),
@@ -44,6 +45,8 @@ const entries = {
   sizing: resolve(dirname, './src/css/modules/sizing/index.scss'),
   spacing: resolve(dirname, './src/css/modules/spacing/index.scss'),
   typography: resolve(dirname, './src/css/modules/typography/index.scss'),
+  rounded: resolve(dirname, './src/css/modules/rounded/index.scss'),
+  divider: resolve(dirname, './src/css/modules/divider/index.scss'),
   // Добавляем entries для ресетов
   ...resetEntries
 }

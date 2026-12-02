@@ -10,6 +10,23 @@ describe('getModulesFromClasses', () => {
     const result = getModulesFromClasses([ 'items-center' ])
     expect(result).toContain('flexbox')
   })
+
+  it('routes grid-columns matrix classes to grid-columns module', () => {
+    expect(getModulesFromClasses([ 'grid-columns--3-32' ])).toEqual([ 'grid-columns' ])
+    expect(getModulesFromClasses([ 'grid-rows--1fr-1fr' ])).toEqual([ 'grid' ])
+    expect(getModulesFromClasses([ 'grid-col-span-2' ])).toEqual([ 'grid' ])
+  })
+
+  it('routes rounded and divider classes to their own modules', () => {
+    expect(getModulesFromClasses([ 'rounded-lg' ])).toEqual([ 'rounded' ])
+    expect(getModulesFromClasses([ 'divider-x--small' ])).toEqual([ 'divider' ])
+    expect(getModulesFromClasses([ 'border-x-2' ])).toEqual([ 'border' ])
+  })
+
+  it('routes hidden classes to the hide module', () => {
+    expect(getModulesFromClasses([ 'hidden-md' ])).toEqual([ 'hide' ])
+    expect(getModulesFromClasses([ 'hidden' ])).toEqual([ 'hide' ])
+  })
 })
 
 describe('getStyleLinks', () => {

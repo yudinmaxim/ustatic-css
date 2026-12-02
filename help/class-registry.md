@@ -1,6 +1,6 @@
 # Class Registry (auto-generated)
 
-> Сгенерировано: 2026-12-01T09:57:12.784Z
+> Сгенерировано: 2026-12-02T12:40:33.941Z
 > Не редактировать вручную. Запуск: `pnpm class-registry`
 
 ## align (4)
@@ -97,7 +97,7 @@
 - `.bg-danger-200`
 - ... ещё 297 (см. class-registry.json)
 
-## border (1177)
+## border (1087)
 
 - `.border`
 - `.border-0`
@@ -114,7 +114,7 @@
 - `.border-b-4`
 - `.border-b-5`
 - `.border-b-black`
-- ... ещё 1162 (см. class-registry.json)
+- ... ещё 1072 (см. class-registry.json)
 
 ## cursor (8)
 
@@ -143,6 +143,17 @@
 - `.overflow-y-scroll`
 - `.table`
 - `.table-cell`
+
+## divider (8)
+
+- `.divider-x`
+- `.divider-x--large`
+- `.divider-x--medium`
+- `.divider-x--small`
+- `.divider-y`
+- `.divider-y--large`
+- `.divider-y--medium`
+- `.divider-y--small`
 
 ## effects (39)
 
@@ -188,12 +199,22 @@
 - `.flex-nowrap`
 - ... ещё 78 (см. class-registry.json)
 
-## grid (2580)
+## grid (11)
 
 - `.grid`
 - `.grid-col-span-1`
 - `.grid-col-span-2`
 - `.grid-col-span-3`
+- `.grid-container`
+- `.grid-rows`
+- `.grid-rows--1fr-1fr`
+- `.grid-rows--1fr-1fr-1fr`
+- `.grid-rows--1fr-auto`
+- `.grid-rows--auto-1fr`
+- `.grid-rows--auto-1fr-auto`
+
+## grid-columns (2569)
+
 - `.grid-columns`
 - `.grid-columns--1-0d5`
 - `.grid-columns--1-1`
@@ -205,7 +226,11 @@
 - `.grid-columns--1-100vw`
 - `.grid-columns--1-10vh`
 - `.grid-columns--1-10vw`
-- ... ещё 2565 (см. class-registry.json)
+- `.grid-columns--1-112`
+- `.grid-columns--1-11vh`
+- `.grid-columns--1-11vw`
+- `.grid-columns--1-12`
+- ... ещё 2554 (см. class-registry.json)
 
 ## hide (5)
 
@@ -261,6 +286,25 @@
 - `.bottom-1`
 - `.bottom-1/2`
 - ... ещё 105 (см. class-registry.json)
+
+## rounded (82)
+
+- `.circle`
+- `.rounded`
+- `.rounded-2xl`
+- `.rounded-3xl`
+- `.rounded-b`
+- `.rounded-b-2xl`
+- `.rounded-b-3xl`
+- `.rounded-b-full`
+- `.rounded-b-lg`
+- `.rounded-b-md`
+- `.rounded-b-none`
+- `.rounded-b-sm`
+- `.rounded-b-xl`
+- `.rounded-bl`
+- `.rounded-bl-2xl`
+- ... ещё 67 (см. class-registry.json)
 
 ## scroll (8)
 
@@ -330,4 +374,4 @@
 - `.hover:text-black`
 - ... ещё 337 (см. class-registry.json)
 
-**Всего:** 7463 классов в 33 модулях
+**Всего:** 7463 классов в 36 модулях

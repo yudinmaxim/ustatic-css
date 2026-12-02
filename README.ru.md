@@ -179,7 +179,7 @@ app.mount('#app');
 | `modules` | `string[]` | Список модулей для подключения |
 | `classes` | `string[]` | Список классов для автоподбора модулей |
 
-**Доступные модули:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `effects`, `filters`, `flexbox`, `grid`, `hidden`, `interactivity`, `outline`, `position`, `scroll`, `sizing`, `spacing`, `typography`
+**Доступные модули:** `align`, `animations`, `base`, `bg`, `border`, `cursor`, `display`, `divider`, `effects`, `filters`, `flexbox`, `grid`, `grid-columns`, `hide`, `interactivity`, `outline`, `position`, `rounded`, `scroll`, `sizing`, `spacing`, `typography`
 
 Если опции не заданы — подключаются базовые стили (`ustatic.css`) и переменные (`vars.css`).
 
@@ -235,7 +235,7 @@ const links = getStyleLinks({ mode: 'ssr', basePath: '/ustatic-css' });
 - **Универсальный загрузчик** — метод `loadStyles` для любых сред (Vanilla/React/Svelte/Nuxt/SSR)
 - **Автоподбор модулей** — загрузчик автоматически определит нужные модули по списку классов
 - **Токены дизайн-системы** — все стили основаны на единой системе токенов
-- **7000+ утилитарных классов** — 19 модулей для типографики, отступов, позиционирования, цветов и эффектов
+- **7000+ утилитарных классов** — 22 модулей для типографики, отступов, позиционирования, цветов и эффектов
 - **Цвета с яркостью** — поддержка оттенков вида `{color}-{brightness}` (red-500, blue-300, green-700)
 - **Динамические хуки** — `useCssProperties` и `useTokens` для управления стилями в JavaScript
 - **Адаптивность** — поддержка брейкпоинтов `xs`, `md`, `def`, `lg`

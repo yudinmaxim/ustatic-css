@@ -32,7 +32,7 @@ describe('getModulesFromClasses', () => {
   it('strips variant prefixes before matching', () => {
     const result = getModulesFromClasses([ 'hover:bg-blue-500', 'rounded' ])
     expect(result).toContain('bg')
-    expect(result).toContain('border')
+    expect(result).toContain('rounded')
   })
 
   it('strips responsive prefixes before matching', () => {
@@ -75,7 +75,11 @@ describe('getModulesFromClasses', () => {
     [ 'm-2', 'spacing' ],
     [ 'text-lg', 'typography' ],
     [ 'hover:bg-blue-500', 'bg' ],
-    [ 'rounded', 'border' ],
+    [ 'rounded', 'rounded' ],
+    [ 'rounded-lg', 'rounded' ],
+    [ 'divider-x', 'divider' ],
+    [ 'grid-columns--3-32', 'grid-columns' ],
+    [ 'hidden-md', 'hide' ],
     [ 'w-1/2', 'sizing' ],
     [ 'animation:spin-4', 'animations' ],
     [ 'active:pulse', 'animations' ],

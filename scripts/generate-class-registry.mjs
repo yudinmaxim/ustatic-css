@@ -94,13 +94,13 @@ function derivePatterns (modules) {
     { regex: /^hover:opacity-.+$/, pattern: 'hover:opacity-{step}', module: 'effects' },
     { regex: /^bg-opacity-\d+$/, pattern: 'bg-opacity-{step}', module: 'bg' },
     { regex: /^animation:spin-\d+$/, pattern: 'animation:spin-{n}', module: 'animations' },
-    { regex: /^grid-columns--.+$/, pattern: 'grid-columns--{template}', module: 'grid' },
+    { regex: /^grid-columns--.+$/, pattern: 'grid-columns--{template}', module: 'grid-columns' },
     { regex: /^grid-rows--.+$/, pattern: 'grid-rows--{template}', module: 'grid' },
     { regex: /^hover:underline--.+$/, pattern: 'hover:underline--{palette}', module: 'animations' },
     { regex: /^active:pulse$/, pattern: 'active:pulse', module: 'animations' },
     { regex: /^hidden-.+$/, pattern: 'hidden-{breakpoint}', module: 'hide' },
     { regex: /^outline-style--.+$/, pattern: 'outline-style--{style}', module: 'outline' },
-    { regex: /^divider-[xy]--.+$/, pattern: 'divider-{axis}--{size}', module: 'border' },
+    { regex: /^divider-[xy]--.+$/, pattern: 'divider-{axis}--{size}', module: 'divider' },
   ]
 
   for (const rule of rules) {

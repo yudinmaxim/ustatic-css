@@ -35,9 +35,9 @@ pnpm class-registry  # только реестр классов
 pnpm test            # vitest
 ```
 
-## Модули утилит (19)
+## Модули утилит (22)
 
-`align`, `animations`, `bg`, `border`, `cursor`, `display`, `effects`, `filters`, `flexbox`, `grid`, `hidden`, `interactivity`, `outline`, `position`, `scroll`, `sizing`, `spacing`, `typography`, `base`
+`align`, `animations`, `bg`, `border`, `cursor`, `display`, `divider`, `effects`, `filters`, `flexbox`, `grid`, `grid-columns`, `hide`, `interactivity`, `outline`, `position`, `rounded`, `scroll`, `sizing`, `spacing`, `typography`, `base`
 
 ## Что НЕ делать
 
